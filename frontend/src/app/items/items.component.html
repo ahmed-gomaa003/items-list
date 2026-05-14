@@ -1,0 +1,21 @@
+<div class="items-container">
+  <h2>Items</h2>
+
+  <div *ngIf="loading" class="loading">Loading items...</div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <ul *ngIf="!loading && !error" class="items-list">
+    <li *ngFor="let item of items; let i = index" class="item-row">
+      <span class="item-number">{{ i + 1 }}</span>
+      <div class="item-info">
+        <strong class="item-name">{{ item.name }}</strong>
+        <span class="item-desc">{{ item.description }}</span>
+      </div>
+    </li>
+  </ul>
+
+  <p *ngIf="!loading && !error && items.length === 0" class="empty">
+    No items found. Run the seed script.
+  </p>
+</div>
